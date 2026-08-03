@@ -1,0 +1,26 @@
+{
+  "title": "美的 CCM15 空调控制器",
+  "config": {
+    "abort": {
+      "already_configured": "此 CCM15 控制器已经配置。"
+    },
+    "error": {
+      "cannot_connect": "无法连接到 CCM15 控制器。",
+      "unknown": "发生未知错误。"
+    },
+    "step": {
+      "user": {
+        "title": "连接 CCM15 控制器",
+        "description": "请输入 CCM15 控制器的网络地址。",
+        "data": {
+          "host": "主机",
+          "port": "端口"
+        },
+        "data_description": {
+          "host": "CCM15 控制器的主机名或 IP 地址。",
+          "port": "CCM15 控制器 HTTP 接口的 TCP 端口。"
+        }
+      }
+    }
+  }
+}
