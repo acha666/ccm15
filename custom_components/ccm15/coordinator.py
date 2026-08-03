@@ -13,7 +13,7 @@ from ccm15 import (
 )
 import httpx
 
-from homeassistant.components.climate import SWING_ON, HVACMode
+from homeassistant.components.climate import FAN_AUTO, FAN_OFF, SWING_ON, HVACMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.httpx_client import get_async_client
@@ -66,8 +66,14 @@ class CCM15Coordinator(DataUpdateCoordinator[CCM15DeviceState]):
         """Get the current status of all AC devices."""
         return await self._ccm15.get_status_async()
 
-    async def async_set_state(self, ac_index: int, data) -> None:
+    async def async_set_state(self, ac_index: int, data: CCM15SlaveDevice) -> None:
         """Set new target states."""
+        fan_mode = getattr(data, "fan_mode", None)
+        if fan_mode is None or (
+            data.ac_mode != CONST_STATE_CMD_MAP[HVACMode.OFF]
+            and fan_mode == CONST_FAN_CMD_MAP[FAN_OFF]
+        ):
+            data.fan_mode = CONST_FAN_CMD_MAP[FAN_AUTO]
         if await self._ccm15.async_set_state(ac_index, data) is CCM15ReturnCode.OK:
             await self.async_request_refresh()
 
