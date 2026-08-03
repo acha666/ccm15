@@ -9,4 +9,4 @@ A HACS-compatible custom integration forked from the official
 - Defaults a missing fan speed to **Auto**.
 - Prevents active HVAC modes from being sent with fan speed **Off**.
 - Updates Home Assistant optimistically after an accepted command, then
-  refreshes the authoritative CCM15 state after a 10-second settling period.
+  refreshes the authoritative CCM15 state after a 25-second settling period.
