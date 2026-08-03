@@ -12,6 +12,7 @@ from homeassistant.components.climate import (
 DOMAIN = "ccm15"
 DEFAULT_TIMEOUT = 10
 DEFAULT_INTERVAL = 30
+POST_COMMAND_REFRESH_DELAY = 10
 
 CONST_STATE_CMD_MAP = {
     HVACMode.COOL: 0,

@@ -16,6 +16,7 @@ import httpx
 from homeassistant.components.climate import FAN_AUTO, FAN_OFF, SWING_ON, HVACMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.debounce import Debouncer
 from homeassistant.helpers.httpx_client import get_async_client
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -24,6 +25,7 @@ from .const import (
     CONST_STATE_CMD_MAP,
     DEFAULT_INTERVAL,
     DEFAULT_TIMEOUT,
+    POST_COMMAND_REFRESH_DELAY,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -44,6 +46,12 @@ class CCM15Coordinator(DataUpdateCoordinator[CCM15DeviceState]):
             config_entry=entry,
             name=host,
             update_interval=datetime.timedelta(seconds=DEFAULT_INTERVAL),
+            request_refresh_debouncer=Debouncer(
+                hass,
+                _LOGGER,
+                cooldown=POST_COMMAND_REFRESH_DELAY,
+                immediate=False,
+            ),
         )
         self._ccm15 = CCM15Device(
             host, port, DEFAULT_TIMEOUT, client=get_async_client(hass)
@@ -75,6 +83,10 @@ class CCM15Coordinator(DataUpdateCoordinator[CCM15DeviceState]):
         ):
             data.fan_mode = CONST_FAN_CMD_MAP[FAN_AUTO]
         if await self._ccm15.async_set_state(ac_index, data) is CCM15ReturnCode.OK:
+            # The controller accepts commands immediately, but status.xml keeps
+            # reporting the old state for several seconds. Publish the accepted
+            # target now, then refresh after the controller has settled.
+            self.async_set_updated_data(self.data)
             await self.async_request_refresh()
 
     def get_ac_data(self, ac_index: int) -> CCM15SlaveDevice | None:
