@@ -22,5 +22,13 @@
         }
       }
     }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "向 CCM15 控制器发送命令失败。"
+    },
+    "password_required": {
+      "message": "CCM15 控制器要求设备密码，因此拒绝了该命令；此集成暂不支持设备密码。"
+    }
   }
 }

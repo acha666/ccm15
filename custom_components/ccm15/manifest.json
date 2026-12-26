@@ -1,13 +1,15 @@
 {
   "domain": "ccm15",
   "name": "Midea ccm15 AC Controller",
+  "categories": ["climate.heat_pumps_air_conditioning"],
   "codeowners": ["@acha666"],
   "config_flow": true,
-  "documentation": "https://www.home-assistant.io/integrations/ccm15",
+  "connectivity": ["network"],
+  "documentation": "https://github.com/acha666/ccm15",
   "integration_type": "hub",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/acha666/ccm15/issues",
   "loggers": ["ccm15"],
   "requirements": ["py_ccm15==1.1.2"],
-  "version": "0.1.2"
+  "version": "0.2.0"
 }

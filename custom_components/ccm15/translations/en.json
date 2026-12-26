@@ -22,5 +22,13 @@
         }
       }
     }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Failed to send the command to the CCM15 controller."
+    },
+    "password_required": {
+      "message": "The CCM15 controller rejected the command because it requires a device password, which this integration does not support."
+    }
   }
 }
